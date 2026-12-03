@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		490B4A992C95850100B454C5 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 490B4A982C95850100B454C5 /* GoogleService-Info.plist */; };
 		493205AD2C95B30400564F49 /* libsqlite3.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 493205AC2C95B30400564F49 /* libsqlite3.tbd */; };
 		493205B62C95C84200564F49 /* libsqlite3.0.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 493205B52C95C84100564F49 /* libsqlite3.0.tbd */; };
 		499000A62E4D930500D97C53 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = 499000A52E4D930500D97C53 /* FirebaseAnalytics */; };
@@ -23,7 +22,6 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		490B4A982C95850100B454C5 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		493205AC2C95B30400564F49 /* libsqlite3.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libsqlite3.tbd; path = usr/lib/libsqlite3.tbd; sourceTree = SDKROOT; };
 		493205B52C95C84100564F49 /* libsqlite3.0.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libsqlite3.0.tbd; path = usr/lib/libsqlite3.0.tbd; sourceTree = SDKROOT; };
 		49C7F75B2CBA88BB002A882E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -73,7 +71,6 @@
 		A93A953929CC810C00F8E227 /* iosApp */ = {
 			isa = PBXGroup;
 			children = (
-				490B4A982C95850100B454C5 /* GoogleService-Info.plist */,
 				49C7F75B2CBA88BB002A882E /* Info.plist */,
 				A93A953A29CC810C00F8E227 /* iosApp.swift */,
 				A93A953E29CC810D00F8E227 /* Assets.xcassets */,
@@ -171,7 +168,6 @@
 			files = (
 				A93A954229CC810D00F8E227 /* Preview Assets.xcassets in Resources */,
 				A93A953F29CC810D00F8E227 /* Assets.xcassets in Resources */,
-				490B4A992C95850100B454C5 /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
