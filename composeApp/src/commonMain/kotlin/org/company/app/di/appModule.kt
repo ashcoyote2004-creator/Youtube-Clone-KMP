@@ -19,7 +19,7 @@ import org.company.app.data.repository.YouTubeServiceImpl
 import org.company.app.presentation.viewmodel.MainViewModel
 import org.company.app.setupHttpCache
 import org.company.app.core.common.Constant
-import org.company.app.core.common.Constant.BASE_URL
+import org.company.app.apiOrigin
 import org.koin.compose.viewmodel.dsl.viewModelOf
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.module
@@ -54,7 +54,7 @@ val appModule = module {
                 requestTimeoutMillis = Constant.TIMEOUT
                 socketTimeoutMillis = Constant.TIMEOUT
             }
-            defaultRequest { url(BASE_URL) }
+            defaultRequest { url(apiOrigin() + Constant.API_PATH) }
         }
     }
     single { YoutubeClientApi(get()) }

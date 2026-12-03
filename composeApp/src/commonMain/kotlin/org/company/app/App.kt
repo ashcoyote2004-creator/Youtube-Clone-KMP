@@ -293,3 +293,6 @@ expect class VideoDownloader() {
     suspend fun downloadVideo(url: String, onProgress: (Float, String) -> Unit): String
 }
 expect fun HttpClientConfig<*>.setupHttpCache()
+
+/** Origin of our own backend; on web this is the page origin. */
+expect fun apiOrigin(): String

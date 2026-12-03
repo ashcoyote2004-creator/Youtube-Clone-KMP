@@ -26,37 +26,13 @@ fun HTMLVideoPlayer(
         HtmlView(
             modifier = modifier.fillMaxWidth(),
             factory = {
-                val iframe = createElement("iframe") as HTMLElement
-                iframe.setAttribute("width", "100%")
-                iframe.setAttribute("height", "100%")
-                iframe.setAttribute(
-                    "src",
-                    "https://www.youtube.com/embed/$videoId?autoplay=1&mute=1&showinfo=0"
-                )
-                iframe.setAttribute("frameborder", "0")
-                iframe.setAttribute(
-                    "allow",
-                    "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                )
-                iframe.setAttribute("allowfullscreen", "true")
-                iframe.setAttribute("referrerpolicy", "no-referrer-when-downgrade")
-
-                val script = """
-                    setTimeout(function() {
-                        var overlaySelectors = [
-                            '.ytp-gradient-top',
-                            '.ytp-gradient-bottom'
-                        ];
-                        overlaySelectors.forEach(function(selector) {
-                            var element = document.querySelector(selector);
-                            if (element !== null) {
-                                element.style.display = 'none';
-                            }
-                        });
-                    }, 1000);
-                """.trimIndent()
-                injectJavaScript(iframe, script)
-                iframe
+                val video = createElement("video") as HTMLElement
+                video.setAttribute("src", "/media/$videoId")
+                video.setAttribute("controls", "true")
+                video.setAttribute("autoplay", "true")
+                video.setAttribute("playsinline", "true")
+                video.setAttribute("style", "width:100%;height:100%;background:#000")
+                video
             },
             update = {
                 it.setAttribute("width", "100%")

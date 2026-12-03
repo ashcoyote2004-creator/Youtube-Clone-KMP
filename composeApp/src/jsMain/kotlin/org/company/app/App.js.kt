@@ -73,3 +73,4 @@ actual fun HttpClientConfig<*>.setupHttpCache() {
         // publicStorage(WebStorage())
     }
 }
+actual fun apiOrigin(): String = kotlinx.browser.window.location.origin

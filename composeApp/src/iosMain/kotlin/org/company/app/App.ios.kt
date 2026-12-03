@@ -140,3 +140,4 @@ actual fun HttpClientConfig<*>.setupHttpCache() {
         cacheStorage
     }
 }
+actual fun apiOrigin(): String = org.company.app.core.common.Constant.FALLBACK_ORIGIN

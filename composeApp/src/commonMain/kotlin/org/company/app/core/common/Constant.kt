@@ -1,8 +1,10 @@
 package org.company.app.core.common
 
 object Constant {
-    const val BASE_URL = "https://www.googleapis.com/youtube/v3/"
-    const val API_KEY = "AIzaSyATK5cfxRwEFXlp73Su6HrExL5_6Z0puYw"
+    // Own backend (Cloudflare Worker). No YouTube API, no API key.
+    const val API_PATH = "/api/v1/"
+    const val FALLBACK_ORIGIN = "https://youtube-clone-kmp.example.workers.dev"
     const val TIMEOUT = 10000L
-    const val VIDEO_URL = "https://www.youtube.com/watch?v="
+    // Videos are served from our own storage; the API returns the playable URL.
+    const val VIDEO_URL = "/media/"
 }
