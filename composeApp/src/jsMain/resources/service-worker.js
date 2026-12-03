@@ -1,9 +1,8 @@
-const CACHE_NAME = 'app-cache-v1';
+const CACHE_NAME = 'app-cache-v2';
 const assetsToCache = [
   '/',
   '/index.html',
   '/manifest.json',
-  '/favicon.png',
   '/favicon.png',
   '/youtube_color_icon.xml',
 ];
@@ -17,6 +16,8 @@ self.addEventListener('install', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+  // Runtime config must never be served stale.
+  if (new URL(event.request.url).pathname === '/config.js') { return; }
   event.respondWith(
     caches.match(event.request).then((response) => {
       return response || fetch(event.request);

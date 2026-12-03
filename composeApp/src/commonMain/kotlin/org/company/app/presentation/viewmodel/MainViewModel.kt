@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import org.company.app.data.repository.YouTubeServiceImpl
+import org.company.app.data.repository.VideoServiceImpl
 import org.company.app.domain.model.categories.VideoCategories
 import org.company.app.domain.model.channel.Channel
 import org.company.app.domain.model.comments.Comments
@@ -28,7 +28,7 @@ typealias LocalVideos = ResultState<List<YoutubeEntity>>
 
 
 class MainViewModel(
-    private val repository: YouTubeServiceImpl,
+    private val repository: VideoServiceImpl,
     private val database: YoutubeDatabase,
 ) : ViewModel() {
     

@@ -1,0 +1,12 @@
+# Render Blueprint. Videos are NOT stored here: connect external object storage + your own API later.
+services:
+  - type: web
+    name: video-platform-web
+    runtime: docker
+    plan: starter        # the Kotlin/JS production build needs more RAM than the free tier's 512 MB
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      - key: API_BASE_URL   # public URL of YOUR backend API; leave empty until one exists
+        sync: false

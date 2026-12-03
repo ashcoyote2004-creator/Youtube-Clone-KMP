@@ -9,7 +9,6 @@ plugins {
     alias(libs.plugins.kotlinx.serialization)
     alias(libs.plugins.sqlDelight)
     alias(libs.plugins.libres)
-    id("com.google.gms.google-services")
 }
 kotlin {
     androidTarget {
@@ -76,10 +75,6 @@ kotlin {
             implementation(libs.lifecycle.viewmodel.compose)
             implementation(libs.alert.kmp)
             implementation(libs.mediaplayer.kmp)
-            implementation(libs.gitlive.firebase.firestore)
-            implementation(libs.gitlive.firebase.database)
-            //implementation(libs.gitlive.firebase.analytics)
-            //implementation(libs.gitlive.firebase.messaging)
 
             implementation(libs.adaptive)
             implementation(libs.adaptive.layout)
@@ -107,14 +102,11 @@ kotlin {
             implementation(libs.androidx.media3.exoplayer)
             implementation(libs.androidx.media3.exoplayer.dash)
             implementation(libs.androidx.media3.ui)
-            implementation(libs.core)
-            implementation(libs.custom.ui)
             implementation(libs.sqlDelight.driver.android)
             implementation(libs.koin.android)
             implementation(libs.koin.androidx.compose)
             implementation(libs.androidx.glance.app.widget)
             implementation(libs.androidx.glance.material3)
-            implementation(project.dependencies.platform(libs.android.firebase.bom))
         }
 
         jvmMain.dependencies {

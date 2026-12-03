@@ -1,5 +1,6 @@
 package org.company.app.presentation.ui.components.channel.channel_item
 
+import org.company.app.core.common.AppConfig
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
@@ -187,7 +188,7 @@ fun SearchChannelItem(
                 if (isShareEnabled) {
                     ShareManager(
                         title = channel.snippet.title,
-                        videoUrl = "https://youtube.com/${channel.snippet.customUrl}"
+                        videoUrl = AppConfig.channelUrl(channel.id)
                     )
                 }
                 Spacer(modifier = Modifier.height(8.dp))

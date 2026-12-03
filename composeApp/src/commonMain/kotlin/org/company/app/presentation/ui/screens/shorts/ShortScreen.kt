@@ -11,6 +11,7 @@ import cafe.adriel.voyager.core.screen.Screen
 import org.company.app.UserRegion
 import org.company.app.domain.model.videos.Youtube
 import org.company.app.domain.usecases.ResultState
+import org.company.app.presentation.ui.components.common.EmptyVideos
 import org.company.app.presentation.ui.components.error.ErrorScreen
 import org.company.app.presentation.ui.components.shimmer.ShimmerEffectShorts
 import org.company.app.presentation.ui.components.shorts.ShortList
@@ -61,6 +62,6 @@ fun ShortContent(viewModel: MainViewModel = koinInject<MainViewModel>()) {
         }
     }
     shortsData?.let { shorts ->
-        ShortList(shorts)
+        if (shorts.items.isNullOrEmpty()) EmptyVideos() else ShortList(shorts)
     }
 }

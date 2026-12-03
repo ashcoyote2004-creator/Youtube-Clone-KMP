@@ -1,5 +1,6 @@
 package org.company.app.presentation.ui.components.video_list
 
+import org.company.app.core.common.AppConfig
 import org.company.app.LocalBottomBarPadding
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -726,7 +727,7 @@ fun VideoItemCard(
     }
 
     val scope = rememberCoroutineScope()
-    var videoUrl by remember { mutableStateOf("https://www.youtube.com/watch?v=${video.id}") }
+    var videoUrl by remember { mutableStateOf(AppConfig.watchUrl(video.id)) }
     val videoDownloader = remember { VideoDownloader() }
     var downloadOutput by remember { mutableStateOf("") }
     var showDialog by remember { mutableStateOf(false) }
@@ -737,7 +738,7 @@ fun VideoItemCard(
     fun downloadVideo() {
         scope.launch {
             showDialog = true
-            videoDownloader.downloadVideo(videoUrl) { prog, output ->
+            videoDownloader.downloadVideo(video.playbackUrl ?: videoUrl) { prog, output ->
                 progress = prog
                 downloadOutput = output
             }.also {
@@ -1110,7 +1111,7 @@ fun VideoItemCard(
                     if (isShareEnabled) {
                         ShareManager(
                             title = video.snippet?.title.toString(),
-                            videoUrl = "https://www.youtube.com/watch?v=${video.id}"
+                            videoUrl = AppConfig.watchUrl(video.id)
                         )
                     }
                 }
@@ -1168,7 +1169,7 @@ fun VideoItemGridCard(
     }
 
     val scope = rememberCoroutineScope()
-    var videoUrl by remember { mutableStateOf("https://www.youtube.com/watch?v=${video.id}") }
+    var videoUrl by remember { mutableStateOf(AppConfig.watchUrl(video.id)) }
     val videoDownloader = remember { VideoDownloader() }
     var downloadOutput by remember { mutableStateOf("") }
     var showDialog by remember { mutableStateOf(false) }
@@ -1179,7 +1180,7 @@ fun VideoItemGridCard(
     fun downloadVideo() {
         scope.launch {
             showDialog = true
-            videoDownloader.downloadVideo(videoUrl) { prog, output ->
+            videoDownloader.downloadVideo(video.playbackUrl ?: videoUrl) { prog, output ->
                 progress = prog
                 downloadOutput = output
             }.also {
@@ -1505,7 +1506,7 @@ fun VideoItemGridCard(
                     if (isShareEnabled) {
                         ShareManager(
                             title = video.snippet?.title.toString(),
-                            videoUrl = "https://www.youtube.com/watch?v=${video.id}"
+                            videoUrl = AppConfig.watchUrl(video.id)
                         )
                     }
                 }

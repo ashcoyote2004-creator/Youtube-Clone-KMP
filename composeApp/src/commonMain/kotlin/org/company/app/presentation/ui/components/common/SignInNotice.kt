@@ -7,31 +7,23 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import org.company.app.openUrl
 
 /**
- * Google account sign-in needs an OAuth client ID per platform, which this open-source build
- * doesn't ship. Rather than a dead button, explain that and offer YouTube in the browser.
+ * User accounts are served by the platform's own backend (registration/login endpoints), which is
+ * not connected yet. Rather than a dead button, say so plainly.
  */
 @Composable
 fun SignInNotice(onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
         icon = { Icon(Icons.Outlined.AccountCircle, contentDescription = null) },
-        title = { Text("Sign-in not available yet") },
+        title = { Text("Accounts aren't available yet") },
         text = {
             Text(
-                "This app browses YouTube with a public API key, so watching, searching and " +
-                    "downloading work without an account. Signing in to your Google account " +
-                    "isn't supported in this build yet."
+                "Sign-in, channels, subscriptions and comments need this platform's backend, " +
+                    "which hasn't been connected yet. You can still browse once videos are published."
             )
         },
         confirmButton = { TextButton(onClick = onDismiss) { Text("Got it") } },
-        dismissButton = {
-            TextButton(onClick = {
-                openUrl("https://accounts.google.com/ServiceLogin?service=youtube")
-                onDismiss()
-            }) { Text("Open YouTube") }
-        }
     )
 }

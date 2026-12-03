@@ -1,5 +1,6 @@
 package org.company.app.presentation.ui.screens.channel_detail
 
+import org.company.app.core.common.AppConfig
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -249,7 +250,7 @@ class ChannelDetail(
                         modifier = Modifier.size(25.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    val channelURL = "https://www/youtube.com/" + channel.snippet.customUrl
+                    val channelURL = AppConfig.channelUrl(channel.id)
                     Text(
                         text = channelURL,
                         color = Color.Blue,

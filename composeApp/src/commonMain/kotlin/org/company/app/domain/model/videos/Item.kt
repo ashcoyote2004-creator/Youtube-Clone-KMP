@@ -19,5 +19,8 @@ data class Item(
     @SerialName("statistics")
     val statistics: Statistics? = null,
     @SerialName("player")
-    val player: Player? = null
+    val player: Player? = null,
+    /** Direct URL of the video file/stream on your own storage (set by the backend). */
+    @SerialName("playbackUrl")
+    val playbackUrl: String? = null
 )

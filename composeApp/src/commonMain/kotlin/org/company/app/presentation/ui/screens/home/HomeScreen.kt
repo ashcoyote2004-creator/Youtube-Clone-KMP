@@ -22,6 +22,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch 
 import org.company.app.UserRegion
 import org.company.app.domain.usecases.ResultState
+import org.company.app.presentation.ui.components.common.EmptyVideos
 import org.company.app.presentation.ui.components.error.ErrorScreen
 import org.company.app.presentation.ui.components.shimmer.ShimmerEffectMain
 import org.company.app.presentation.ui.components.video_list.VideosList
@@ -71,7 +72,7 @@ fun HomeContent(
                 }
                 is ResultState.SUCCESS -> {
                     val data = (state as ResultState.SUCCESS).response                                   
-                    VideosList(data)
+                    if (data.items.isNullOrEmpty()) EmptyVideos() else VideosList(data)
                 }
                 is ResultState.ERROR -> {
                     val error = (state as ResultState.ERROR).error

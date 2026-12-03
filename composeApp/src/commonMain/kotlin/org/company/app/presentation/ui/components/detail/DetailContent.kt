@@ -1,5 +1,6 @@
 package org.company.app.presentation.ui.components.detail
 
+import org.company.app.core.common.AppConfig
 import NotificationType
 import Notify
 import VideoPlayer
@@ -192,7 +193,7 @@ fun DetailContent(
 
 
     val scope = rememberCoroutineScope()
-    val videoUrl by remember { mutableStateOf("https://www.youtube.com/watch?v=${video?.id}") }
+    val videoUrl by remember { mutableStateOf(AppConfig.watchUrl(video?.id)) }
     val videoDownloader = remember { VideoDownloader() }
     var downloadOutput by remember { mutableStateOf("") }
     var showDialog by remember { mutableStateOf(false) }
@@ -203,7 +204,7 @@ fun DetailContent(
     fun downloadVideo() {
         scope.launch {
             showDialog = true
-            videoDownloader.downloadVideo(videoUrl) { prog, output ->
+            videoDownloader.downloadVideo(video?.playbackUrl ?: videoUrl) { prog, output ->
                 progress = prog
                 downloadOutput = output
             }.also {
@@ -283,7 +284,7 @@ fun DetailContent(
             if (displayVideoPlayer) {
                 VideoPlayer(
                     modifier = Modifier.fillMaxWidth().height(340.dp),
-                    url = "https://www.youtube.com/watch?v=${video?.id}",
+                    url = video?.playbackUrl.orEmpty(),
                     autoPlay = true
                 )
                 IconButton(onClick = {
@@ -503,7 +504,7 @@ fun DetailContent(
                     if (isShareEnabled) {
                         ShareManager(
                             title = video?.snippet?.title.toString(),
-                            videoUrl = Constant.VIDEO_URL + video?.id
+                            videoUrl = AppConfig.watchUrl(video?.id)
                         )
                     }
                 }

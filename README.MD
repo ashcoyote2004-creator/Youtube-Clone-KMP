@@ -276,8 +276,6 @@ Do you wanna Convert your thoughts into Physicall & Successfull Project Then I'm
   - `kamelDefault`: `1.0.1`
 - **Size Measurement**:
   - `size`: `0.5.0`
-- **Firebase Bom**
-  - `firebase-bom`:`33.7.0`
 - **Voyager Navigation**: `1.1.0-beta03`
 - **Haze (glass effects)**: `1.6.10`
 - **Other Utilities**:
@@ -290,32 +288,20 @@ Do you wanna Convert your thoughts into Physicall & Successfull Project Then I'm
 
 ## Getting Started
 
-To use the app, follow these steps:
+This fork is an **independently hosted video platform**. It does **not** use the YouTube Data API,
+needs no Google Cloud project/API key, and never fetches videos from YouTube.
 
-1. **Create YouTube API V3 credentials:**
-   - Navigate to the [Google Cloud Console](https://console.cloud.google.com/).
-   - Create a new project or select an existing one.
-   - Enable the YouTube Data API v3 for your project.
-   - Generate an API key for your project.
-
-2. **Add the credentials to `composeApp/src/kotlin/com/company/app/utils/`:**
-   - Open the `Constant.kt` file in your project.
-   - Add the following line: `API_KEY=Your_API_VALUE`, replacing `Your_API_VALUE` with the API key generated in step 1.
-
-3. **Ensure API Key Security:**
-   - Restrict your API key to prevent unauthorized usage.
-   - Configure API key restrictions based on IP addresses, referrers, or Android app signatures to enhance security.
-
-4. **Integrate API Key into the App:**
-   - Use the `BuildConfig.API_KEY` variable in your code to access the API key securely. (Removed for Now, due to some bugs)
-   - Ensure that the API key is not hard-coded or exposed directly in your source code.
-5. **Download Videos Setup**
-   - Use `yt-dlp` to perform download operation in the applications. 
-   - Download the `yt-dlp.exe` file from the official Repository and place that into you Mac, Linux & Windows and just provide it's path in the `actual class VideoDownloader` in each platforms. ( NOTE: Using this for educational purposes)
-
-6. **Start Using the App:**
-   - Build and run your app to start utilizing the YouTube Data API functionalities.
-   - Implement features such as video search, playback, playlists, and more using the API key.
+1. **Backend** — the app talks to *your own* REST API (contract: [`docs/BACKEND_API.md`](docs/BACKEND_API.md)).
+   Until one is connected the app shows a clean "No videos have been uploaded yet" empty state.
+2. **Video storage** — keep video files on external object storage/CDN (S3, R2, Backblaze, Mux, …), never inside
+   the web container. Your API returns each video's `playbackUrl`.
+3. **Web config** — the web build reads the *public* `API_BASE_URL` at container start (`deploy/write-config.sh` → `config.js`).
+   No secrets are stored in the app.
+4. **Production web build / local run:**
+   ```bash
+   ./gradlew :composeApp:jsBrowserDistribution   # output: composeApp/build/dist/js/productionExecutable
+   ```
+5. **Deploy to Render** — see [`render.yaml`](render.yaml) and the [`Dockerfile`](Dockerfile).
 
 Feel free to reach out if you have any questions or need further assistance on the Discussion Tab!
 
@@ -326,9 +312,6 @@ Let's chat about potential projects, job opportunities, or any other collaborati
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/khubaibkhandev)
 [![Twitter](https://img.shields.io/badge/Twitter-Follow-blue?style=for-the-badge&logo=twitter)](https://twitter.com/codespacepro)
 [![Email](https://img.shields.io/badge/Email-Drop%20a%20Message-red?style=for-the-badge&logo=gmail)](mailto:18.bscs.803@gmail.com)
-
-## Server Driven Ui Setup
-To Setup the Server Driven UI using Firebase. You need to create a new firebase project and add Android, iOS, Web And Desktop inside your project. Make sure to provide the `.json` file in Your `commonMain` & also inside your iOS App as well. Moreover, Provide the `projectId, apiKey, applicationId` inside your `jsMain` & `jvmMain` Modules.
 
 ## Star History
 
